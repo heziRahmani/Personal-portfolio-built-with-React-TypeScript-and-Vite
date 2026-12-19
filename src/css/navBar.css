@@ -27,3 +27,30 @@
   gap: 6px 24px;
   align-items: center;
 }
+
+/* סלולרי: השם בשורה אחת ומתחתיו כל הקישורים בשורה */
+@media (max-width: 599px) {
+  #navBarContainer {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  #optionsBox {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    font-size: clamp(11px, 3.4vw, 14px);
+    white-space: nowrap;
+  }
+}
+
+/* טאבלט: רווחים קטנים יותר כדי שהכול יישאר בשורה אחת */
+@media (min-width: 600px) and (max-width: 960px) {
+  #navBarContainer {
+    font-size: 14px;
+  }
+  #optionsBox {
+    gap: 6px 16px;
+  }
+}

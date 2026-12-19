@@ -279,33 +279,161 @@
   50% { opacity: 0; }
 }
 
-@media (max-width: 960px) {
-  #homePageContainerItems {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
+/* טאבלט: הטקסט למעלה, ומתחתיו העיגול וכרטיס הקוד זה לצד זה */
+@media (min-width: 600px) and (max-width: 960px) {
+  #homePageContainer {
+    display: flex;
+    flex-direction: column;
   }
-  #homePageGlyphs {
+  #homePageContainerItems {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-evenly;
+    gap: 32px;
+    width: 100%;
+    padding: 24px 40px 32px;
+  }
+  #introductionTitle {
+    font-size: clamp(38px, 6vw, 56px);
+  }
+  #introductionLead {
+    margin: 16px 0 10px;
+    font-size: 20px;
+  }
+  #introductionText {
+    max-width: none;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  #introductionButtons {
+    margin-top: 22px;
+  }
+  #introductionStats {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  #homePageRightBoxHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    max-width: 820px;
+    padding-top: 0;
+  }
+  #heroOrbit {
     display: none;
   }
-}
-@media (max-width: 560px) {
-  #heroChips li {
-    gap: 7px;
-    padding: 7px 12px;
-    font-size: 13px;
+  #heroChips {
+    position: absolute;
+    inset: 0;
+  }
+  #heroPhoto {
+    width: 88%;
+  }
+  #heroPhoto span {
+    margin-bottom: 0;
+    font-size: 13vw;
   }
   #heroCodeCard {
     width: 100%;
-    margin-top: -48px;
+    margin: 0;
+  }
+  #heroCodeCardBody {
+    padding-inline: 18px;
+    font-size: clamp(11px, 1.6vw, 14px);
+  }
+  #heroChips li {
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  #heroChips li:nth-child(1) { top: 2%; right: auto; left: 28%; }
+  #heroChips li:nth-child(2) { top: 14%; left: 0; }
+  #heroChips li:nth-child(3) { top: auto; right: auto; bottom: 18%; left: 27%; }
+  #heroChips li:nth-child(4) { top: 62%; left: 0; }
+  #heroChips li:nth-child(5) { top: auto; right: auto; bottom: 0; left: 12%; }
+}
+
+/* סלולרי: טור אחד, כפתורים ברוחב מלא שנוח ללחוץ עליהם */
+@media (max-width: 599px) {
+  #homePageContainerItems {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding: 28px 20px 36px;
+  }
+  #introductionTitle {
+    font-size: clamp(32px, 10vw, 46px);
+  }
+  #introductionLead {
+    margin: 18px 0 12px;
+    font-size: 18px;
+  }
+  #introductionText {
+    font-size: 16px;
+  }
+  #introductionButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 24px;
+  }
+  .heroButton {
+    padding-inline: 12px;
+    text-align: center;
+  }
+  .heroButtonPrimary {
+    grid-column: 1 / -1;
+  }
+  #introductionStats {
+    grid-template-columns: repeat(3, minmax(0, auto));
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  #introductionStats strong {
+    font-size: clamp(17px, 5.3vw, 21px);
+    white-space: nowrap;
+  }
+  #introductionStats span {
+    display: block;
+    font-size: 13px;
+  }
+
+  #homePageRightBoxHero {
+    max-width: 440px;
+    padding-top: 40px;
+  }
+  #heroPhoto {
+    border-width: 7px;
+  }
+  #heroPhoto span {
+    font-size: 17vw;
+  }
+  #heroChips li {
+    gap: 7px;
+    padding: 6px clamp(8px, 2.8vw, 12px);
+    font-size: clamp(11px, 3.3vw, 13px);
+  }
+  #heroChips li:nth-child(3) { top: 21%; }
+  #heroChips li:nth-child(4) { top: 42%; }
+  #heroChips li:nth-child(5) { top: 43%; }
+  #heroCodeCard {
+    width: 100%;
+    margin-top: -44px;
+  }
+  #heroCodeCardBar {
+    padding-inline: 16px;
   }
   #heroCodeCardBody {
     padding-inline: 16px;
+    font-size: clamp(11px, 3.4vw, 14px);
   }
-  #introductionStats {
-    gap: 12px;
-  }
-  #introductionStats span {
-    font-size: 13px;
+}
+
+/* הסימנים ברקע מופיעים רק במחשב, שם יש להם מקום */
+@media (max-width: 960px) {
+  #homePageGlyphs {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
