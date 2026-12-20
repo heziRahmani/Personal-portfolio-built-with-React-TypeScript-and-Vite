@@ -1,0 +1,16 @@
+/* הגודל יחסי לטקסט שמסביב, ולכן מתאים את עצמו לכל גודל מסך */
+.toolIcons {
+  display: inline-flex;
+  gap: 0.5em;
+  vertical-align: middle;
+}
+/* רקע לבן, כי הצבעים של C# ו-MySQL כהים מדי על הרקע של הדף */
+.toolIcons img {
+  box-sizing: border-box;
+  width: 1.8em;
+  height: 1.8em;
+  padding: 0.22em;
+  border-radius: 0.45em;
+  background: #fff;
+  object-fit: contain;
+}

@@ -4,7 +4,9 @@ export function NavBar() {
   return (
     <div id='navBarContainer'>
       <div id='nameAndLogoBox'>
-        <div id='logoBox'>logo</div>
+        <div id='logoBox'>
+          <img src='/logo-light.png' alt='HR logo' />
+        </div>
         <div id='nameBox'>HEZI RAHMANI</div>
       </div>
       <div id='optionsBox'>

@@ -1,3 +1,8 @@
+import csharpIcon from "./icons/csharp.svg";
+import dotnetIcon from "./icons/dotnet.svg";
+import mysqlIcon from "./icons/mysql.svg";
+import reactIcon from "./react.svg";
+
 export const homePageIntroductionHeb1: string = "שמי חזי רחמני.";
 export const homePageIntroductionHeb2: string =
   "אני מפתח פולסטאק עם 5.5 שנות ניסיון מעשי.";
@@ -13,7 +18,12 @@ export const homePageIntroductionHeb7: string =
 export const homePageIntroductionHeb8: string =
   "תוך שימוש ב-Context, Hooks ו-Custom Hooks";
 
-export const homePageTools: string = "C#, ASP.NET, React, MySQL";
+export const homePageTools = [
+  { name: "C#", icon: csharpIcon },
+  { name: "ASP.NET", icon: dotnetIcon },
+  { name: "React", icon: reactIcon },
+  { name: "MySQL", icon: mysqlIcon },
+];
 
 export const homePageStats = [
   { value: "5.5", label: "שנות ניסיון מעשי" },
@@ -29,5 +39,4 @@ export const homePageChips = [
   "B2B systems",
 ];
 
-// כדי להציג תמונה: שים קובץ בתיקיית public וכתוב כאן את הנתיב, למשל "/profile.jpg"
-export const profilePhoto: string = "";
+export const profilePhoto: string = "/logo-light.png";

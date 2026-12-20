@@ -9,10 +9,10 @@ import {
   homePageIntroductionHeb7,
   homePageIntroductionHeb8,
   homePageStats,
-  homePageTools,
   profilePhoto,
 } from "../assets/Text";
 import { NavBar } from "../components/NavBar";
+import { ToolIcons } from "../components/ToolIcons";
 import "../css/homePage.css";
 
 function HomePage() {
@@ -44,19 +44,19 @@ function HomePage() {
               </li>
             </ul>
             <p>
-              {homePageIntroductionHeb4} <bdi dir='ltr'>{homePageTools}</bdi>
+              {homePageIntroductionHeb4} <ToolIcons />
             </p>
           </div>
 
           <div id='introductionButtons'>
             <a className='heroButton heroButtonPrimary' href='#portfolio'>
-              לתיק העבודות
+              Portfolio
             </a>
             <a className='heroButton' href='#code'>
-              לקוד שלי
+              site code
             </a>
             <a className='heroButton' href='#connect'>
-              צור קשר
+              Connect
             </a>
           </div>
 
@@ -74,7 +74,7 @@ function HomePage() {
           <div id='heroOrbit' aria-hidden='true' />
           <div id='heroPhoto'>
             {profilePhoto ? (
-              <img src={profilePhoto} alt='חזי רחמני' />
+              <img src={profilePhoto} alt='HR – הלוגו של חזי רחמני' />
             ) : (
               <span aria-hidden='true'>HR</span>
             )}
@@ -101,8 +101,8 @@ function HomePage() {
                 <b>{"<role>"}</b>Full-stack developer
               </div>
               <div>
-                <b>{"<stack>"}</b>
-                {homePageTools}
+                <b>{"<stack> "}</b>
+                <ToolIcons />
               </div>
               <div>
                 <b>{"<focus>"}</b>B2B applications
