@@ -1,23 +1,9 @@
+/* הרקע והצבעים עברו ל-site.css, כדי שיחולו על כל העמודים */
 #homePageContainer {
-  --ink: #23258f;
-  --sky: #7cc8ff;
-  --lilac: #c3adff;
-  --soft: #d5dafc;
-
   position: relative;
   isolation: isolate;
+  flex: 1;
   overflow: hidden;
-  min-height: 100svh;
-  color: #fff;
-  font-family: "Heebo", system-ui, "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.17) 1.5px, transparent 2px) 0 0 /
-      38px 38px,
-    radial-gradient(circle at 92% 4%, #9364e6 0, transparent 34%),
-    radial-gradient(circle at 54% 102%, #8c3f9e 0, transparent 27%),
-    radial-gradient(circle at 0% 88%, #3c68b4 0, transparent 36%),
-    radial-gradient(circle at 8% 0%, #3b5cae 0, transparent 34%),
-    linear-gradient(100deg, #20277f 0%, #23257f 45%, #3c50cf 100%);
 }
 
 /* סימני קוד ברקע */
@@ -27,8 +13,8 @@
   font: 700 42px/1 var(--mono);
   color: rgb(140 175 255 / 0.25);
 }
-#homePageGlyphs span:nth-child(1) { top: 110px; left: 3%; rotate: 8deg; }
-#homePageGlyphs span:nth-child(2) { top: 105px; left: 56%; rotate: -8deg; }
+#homePageGlyphs span:nth-child(1) { top: 30px; left: 3%; rotate: 8deg; }
+#homePageGlyphs span:nth-child(2) { top: 25px; left: 56%; rotate: -8deg; }
 #homePageGlyphs span:nth-child(3) { top: 62%; left: 2.5%; }
 #homePageGlyphs span:nth-child(4) { bottom: 3%; left: 30%; }
 #homePageGlyphs span:nth-child(5) { top: 48%; right: 2%; rotate: 6deg; }
@@ -115,10 +101,6 @@
 }
 .heroButtonPrimary:hover {
   background-color: #e3e6ff;
-}
-#homePageContainer a:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 3px;
 }
 
 #introductionStats {
@@ -449,8 +431,6 @@
 /* מחשב: כל הגדלים מתכווצים לפי גובה החלון, כדי שהדף ייכנס במסך בלי גלילה */
 @media (min-width: 961px) {
   #homePageContainer {
-    --u: min(1px, 100svh / 960);
-
     display: flex;
     flex-direction: column;
   }

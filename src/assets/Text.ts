@@ -39,4 +39,7 @@ export const homePageChips = [
   "B2B systems",
 ];
 
+// const PhotoSorterText:string=""
+
+//
 export const profilePhoto: string = "/logo-light.png";
