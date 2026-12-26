@@ -1,3 +1,7 @@
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import { Link } from "react-router";
 import {
   homePageChips,
   homePageIntroductionHeb1,
@@ -11,108 +15,152 @@ import {
   homePageStats,
   profilePhoto,
 } from "../assets/Text";
-import { NavBar } from "../components/NavBar";
 import { ToolIcons } from "../components/ToolIcons";
 import "../css/homePage.css";
 
+// דף הבית.
+// המטרה: להציג מי אני ובמה אני עובד במסך אחד. כל הטקסטים נמצאים ב-Text.ts, כדי שאפשר יהיה לשנות אותם בלי לגעת בעיצוב.
+// ה-id נשארו כמו שהיו, כי קובץ ה-CSS מעצב לפיהם.
 function HomePage() {
   return (
-    <div id='homePageContainer'>
-      <div id='homePageGlyphs' aria-hidden='true'>
-        <span>{"</>"}</span>
-        <span>{"{ }"}</span>
-        <span>#</span>
-        <span>{"//"}</span>
-        <span>=&gt;</span>
-      </div>
+    <Box id='homePageContainer'>
+      {/* סימני הקוד ברקע. aria-hidden כי הם קישוט בלבד, וקוראי מסך לא צריכים להקריא אותם */}
+      <Box id='homePageGlyphs' aria-hidden='true'>
+        <Box component='span'>{"</>"}</Box>
+        <Box component='span'>{"{ }"}</Box>
+        <Box component='span'>#</Box>
+        <Box component='span'>{"//"}</Box>
+        <Box component='span'>=&gt;</Box>
+      </Box>
 
-      <NavBar />
+      {/* <NavBar /> */}
 
-      <main id='homePageContainerItems'>
-        <section id='homePageLeftBoxIntroduction' dir='rtl' lang='he'>
-          <h1 id='introductionTitle'>
+      <Box component='main' id='homePageContainerItems'>
+        <Box
+          component='section'
+          id='homePageLeftBoxIntroduction'
+          dir='rtl'
+          lang='he'>
+          <Typography variant='h1' id='introductionTitle'>
             {homePageIntroductionHeb1}
-            <span>{homePageIntroductionHeb2}</span>
-          </h1>
-          <p id='introductionLead'>{homePageIntroductionHeb3}</p>
-          <div id='introductionText'>
-            <p>{homePageIntroductionHeb5}</p>
-            <ul>
-              <li>{homePageIntroductionHeb6}</li>
-              <li>
+            <Box component='span'>{homePageIntroductionHeb2}</Box>
+          </Typography>
+          <Typography variant='inherit' id='introductionLead'>
+            {homePageIntroductionHeb3}
+          </Typography>
+          <Box id='introductionText'>
+            <Typography variant='inherit'>
+              {homePageIntroductionHeb5}
+            </Typography>
+            <Box component='ul'>
+              <Box component='li'>{homePageIntroductionHeb6}</Box>
+              <Box component='li'>
                 {homePageIntroductionHeb7} {homePageIntroductionHeb8}
-              </li>
-            </ul>
-            <p>
+              </Box>
+            </Box>
+            <Typography variant='inherit'>
               {homePageIntroductionHeb4} <ToolIcons />
-            </p>
-          </div>
+            </Typography>
+          </Box>
 
-          <div id='introductionButtons'>
-            <a className='heroButton heroButtonPrimary' href='#portfolio'>
+          {/* component={Link}: הכפתורים נראים כמו כפתורי MUI, אבל מנווטים כמו הנב-בר, בלי טעינה מחדש.
+              קודם היה href='#portfolio', ובגלל HashRouter הכתובת יצאה /#portfolio ולא /#/portfolio, כלומר עמוד 404. */}
+          <Box id='introductionButtons'>
+            <Button
+              variant='contained'
+              disableElevation
+              className='heroButton heroButtonPrimary'
+              component={Link}
+              to='/portfolio'>
               Portfolio
-            </a>
-            <a className='heroButton' href='#code'>
+            </Button>
+            <Button
+              variant='outlined'
+              className='heroButton'
+              component={Link}
+              to='/code'>
               site code
-            </a>
-            <a className='heroButton' href='#connect'>
+            </Button>
+            <Button
+              variant='outlined'
+              className='heroButton'
+              component={Link}
+              to='/connect'>
               Connect
-            </a>
-          </div>
+            </Button>
+          </Box>
 
-          <ul id='introductionStats'>
+          <Box component='ul' id='introductionStats'>
+            {/* הנתונים מגיעים מ-Text.ts. key={stat.value} כי כל ערך שונה */}
             {homePageStats.map((stat) => (
-              <li key={stat.value}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </li>
+              <Box component='li' key={stat.value}>
+                <Typography variant='inherit' component='strong'>
+                  {stat.value}
+                </Typography>
+                <Typography variant='inherit' component='span'>
+                  {stat.label}
+                </Typography>
+              </Box>
             ))}
-          </ul>
-        </section>
+          </Box>
+        </Box>
 
-        <section id='homePageRightBoxHero' aria-label='Hezi Rahmani'>
-          <div id='heroOrbit' aria-hidden='true' />
-          <div id='heroPhoto'>
+        <Box
+          component='section'
+          id='homePageRightBoxHero'
+          aria-label='Hezi Rahmani'>
+          <Box id='heroOrbit' aria-hidden='true' />
+          <Box id='heroPhoto'>
+            {/* אם הוגדרה תמונה ב-Text.ts מציגים אותה, ואם לא, את האותיות HR */}
             {profilePhoto ? (
-              <img src={profilePhoto} alt='HR – הלוגו של חזי רחמני' />
+              <Box
+                component='img'
+                src={profilePhoto}
+                alt='HR – הלוגו של חזי רחמני'
+              />
             ) : (
-              <span aria-hidden='true'>HR</span>
+              <Box component='span' aria-hidden='true'>
+                HR
+              </Box>
             )}
-          </div>
+          </Box>
 
-          <ul id='heroChips'>
+          <Box component='ul' id='heroChips'>
             {homePageChips.map((chip) => (
-              <li key={chip}>{chip}</li>
+              <Box component='li' key={chip}>
+                {chip}
+              </Box>
             ))}
-          </ul>
+          </Box>
 
-          <div id='heroCodeCard'>
-            <div id='heroCodeCardBar'>
-              <i />
-              <i />
-              <i />
-              <span>hezi-rahmani.html</span>
-            </div>
-            <div id='heroCodeCardBody'>
-              <div>
-                <b>{"<h1>"}</b>Hezi Rahmani<b>{"</h1>"}</b>
-              </div>
-              <div>
-                <b>{"<role>"}</b>Full-stack developer
-              </div>
-              <div>
-                <b>{"<stack> "}</b>
+          <Box id='heroCodeCard'>
+            <Box id='heroCodeCardBar'>
+              <Box component='i' />
+              <Box component='i' />
+              <Box component='i' />
+              <Box component='span'>hezi-rahmani.html</Box>
+            </Box>
+            <Box id='heroCodeCardBody'>
+              <Box>
+                <Box component='b'>{"<h1>"}</Box>Hezi Rahmani
+                <Box component='b'>{"</h1>"}</Box>
+              </Box>
+              <Box>
+                <Box component='b'>{"<role>"}</Box>Full-stack developer
+              </Box>
+              <Box>
+                <Box component='b'>{"<stack> "}</Box>
                 <ToolIcons />
-              </div>
-              <div>
-                <b>{"<focus>"}</b>B2B applications
-              </div>
-              <div id='heroCursor' aria-hidden='true' />
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+              </Box>
+              <Box>
+                <Box component='b'>{"<focus>"}</Box>B2B applications
+              </Box>
+              <Box id='heroCursor' aria-hidden='true' />
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 }
 

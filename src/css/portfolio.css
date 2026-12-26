@@ -1,0 +1,189 @@
+/* עמוד תיק העבודות: אותו רוחב כמו הנב-בר, והצבעים מ-site.css */
+#portfolioPage {
+  box-sizing: border-box;
+  width: min(1356px, 100% - 40px);
+  margin-inline: auto;
+  padding: 48px 0 72px;
+}
+
+#portfolioHeader {
+  margin-bottom: 36px;
+}
+#portfolioTitle {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+#portfolioLead {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* כרטיס פרויקט: זכוכית שקופה כמו הנב-בר */
+.portfolioProject {
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass);
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.portfolioProject p {
+  max-width: 62ch;
+}
+.portfolioProject p + p {
+  margin-top: 12px;
+}
+
+/* חלק עליון: שם המוצר | הצורך | סרטון */
+.portfolioProjectTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-areas: "name need video";
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.portfolioProjectName { grid-area: name; }
+.portfolioProjectNeed { grid-area: need; }
+.portfolioProjectVideo { grid-area: video; }
+
+.portfolioProjectTitle {
+  margin: 0;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, var(--lilac), var(--sky) 60%, var(--lilac));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.portfolioProjectSubtitle {
+  margin: 8px 0 16px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.portfolioProjectMeta,
+.portfolioProjectTech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.portfolioProjectMeta {
+  margin-bottom: 18px;
+}
+.portfolioProjectTech {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+/* התגיות של MUI (Chip) בסגנון של התגיות בדף הבית */
+.portfolioProject .MuiChip-root {
+  height: auto;
+  padding: 5px 4px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+}
+.portfolioProjectMeta .MuiChip-root {
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.portfolioSectionTitle {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* חלק תחתון: היכולות */
+.portfolioProjectBottom {
+  margin-top: clamp(28px, 3.5vw, 44px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--glass-border);
+}
+.portfolioFeatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.portfolioFeatures li {
+  padding: 18px 20px;
+  border: 1px solid rgb(130 145 255 / 0.22);
+  border-radius: 16px;
+  background: rgb(13 17 48 / 0.45);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.portfolioFeatures strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* טאבלט: הסרטון למעלה ברוחב מלא, ומתחתיו שם המוצר והצורך זה לצד זה */
+@media (max-width: 1099px) {
+  .portfolioProjectTop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "video video"
+      "name need";
+  }
+  .portfolioFeatures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* סלולרי: טור אחד - שם המוצר, סרטון, הצורך */
+@media (max-width: 599px) {
+  #portfolioPage {
+    width: calc(100% - 28px);
+    padding: 32px 0 48px;
+  }
+  .portfolioProject {
+    border-radius: 20px;
+    font-size: 16px;
+  }
+  .portfolioProjectTop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "video" "need";
+  }
+  .portfolioProjectTech {
+    justify-content: flex-start;
+  }
+  .portfolioFeatures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* פרויקט בלי סרטון: אין עמודת סרטון, והשם והצורך מתחלקים בכל הרוחב.
+   הכלל בסוף הקובץ, כדי שיגבר על הפריסות של כל הגדלים שלמעלה. */
+.portfolioProjectTop.portfolioProjectTopNoVideo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "name need";
+}
+@media (max-width: 599px) {
+  .portfolioProjectTop.portfolioProjectTopNoVideo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "need";
+  }
+}
